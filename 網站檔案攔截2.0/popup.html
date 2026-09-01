@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    /* 1. 基礎設定：固定外框與精緻字型 */
+    body {
+      width: 420px;
+      margin: 0;
+      padding: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+      box-sizing: border-box;
+    }
+
+    /* 2. 頂部管理區塊（搜尋與新增副檔名） */
+    .top-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: #ffffff;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+    }
+
+    /* 輸入框基礎樣式 */
+    .input-field {
+      padding: 8px 12px;
+      font-size: 13px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      box-sizing: border-box;
+      background-color: #ffffff;
+      color: #334155;
+      transition: all 0.2s ease;
+    }
+    .input-field:focus {
+      outline: none;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+    }
+
+    /* 新增副檔名區塊並排 */
+    .add-ext-group {
+      display: flex;
+      gap: 8px;
+    }
+    #extInput {
+      flex: 1;
+    }
+    #btnAddExt {
+      background-color: #3b82f6;
+      color: white;
+      border: none;
+      padding: 0 14px;
+      font-size: 13px;
+      font-weight: 500;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.15s;
+      white-space: nowrap;
+    }
+    #btnAddExt:hover {
+      background-color: #2563eb;
+    }
+
+    /* 3. 攔截標籤美化 */
+    #extTagsContainer {
+      font-size: 12.5px;
+      color: #64748b;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding-top: 4px;
+      border-top: 1px dashed #e2e8f0;
+      margin-top: 4px;
+    }
+    .ext-tag {
+      background-color: #eff6ff;
+      color: #1d4ed8;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 500;
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid #bfdbfe;
+    }
+    .ext-del {
+      margin-left: 5px;
+      cursor: pointer;
+      color: #93c5fd;
+      transition: color 0.15s;
+    }
+    .ext-del:hover {
+      color: #ef4444;
+    }
+
+    /* 4. 清單標題區 */
+    .list-header {
+      font-weight: 600;
+      margin: 18px 0 10px 0;
+      color: #334155;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 6px;
+    }
+
+    /* 5. 滾動區塊設定 */
+    #panelCurrent {
+      max-height: 350px;
+      overflow-y: auto;
+      margin-bottom: 16px;
+      padding-right: 4px;
+    }
+    /* 滾動條精緻化 */
+    #panelCurrent::-webkit-scrollbar {
+      width: 6px;
+    }
+    #panelCurrent::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    #panelCurrent::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 10px;
+    }
+    #panelCurrent::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    /* 6. 媒體檔案卡片美化 */
+    .media-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .media-card:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+    }
+    .media-card .title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #0f172a;
+      margin-bottom: 6px;
+      word-break: break-all;
+    }
+    .media-card .meta {
+      font-size: 11px;
+      color: #64748b;
+      margin-bottom: 8px;
+    }
+    .media-card .meta b {
+      color: #334155;
+    }
+    .media-card .url-box {
+      font-size: 11px;
+      background: #f1f5f9;
+      padding: 6px 10px;
+      border-radius: 6px;
+      color: #475569;
+      word-break: break-all;
+      max-height: 40px;
+      overflow-y: auto;
+      margin-bottom: 10px;
+      border: 1px solid #e2e8f0;
+    }
+
+    /* 7. 卡片內按鈕群組 */
+    .media-card .actions {
+      display: flex;
+      gap: 6px;
+      justify-content: space-between;
+    }
+    .media-card .btn {
+      flex: 1;
+      border: none;
+      padding: 7px 0;
+      font-size: 12px;
+      font-weight: 500;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 4px;
+      transition: background 0.15s;
+    }
+    .btn-copy { background: #f1f5f9; color: #334155; }
+    .btn-copy:hover { background: #e2e8f0; }
+    .btn-play { background: #e0f2fe; color: #0369a1; text-decoration: none; }
+    .btn-play:hover { background: #bae6fd; }
+    .btn-down { background: #dcfce7; color: #15803d; }
+    .btn-down:hover { background: #bbf7d0; }
+
+    /* 8. 查無檔案提示語樣式 */
+    .empty-tip {
+      text-align: center;
+      color: #94a3b8;
+      font-size: 13px;
+      padding: 40px 0;
+      background: #ffffff;
+      border: 1px dashed #cbd5e1;
+      border-radius: 10px;
+    }
+
+    /* 9. 底部功能欄：固定位置 */
+    .footer-actions {
+      display: flex;
+      justify-content: flex-end;
+      padding-top: 12px;
+      border-top: 1px solid #e2e8f0;
+      background-color: #f8fafc;
+    }
+    .btn-danger {
+      background-color: #fee2e2;
+      color: #ef4444;
+      border: 1px solid #fca5a5;
+      padding: 8px 14px;
+      font-size: 12.5px;
+      font-weight: 500;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s;
+    }
+    .btn-danger:hover {
+      background-color: #ef4444;
+      color: #ffffff;
+    }
+    
+    /* 搜尋隱藏類別 */
+    .search-hide {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 頂部管理區塊：包含關鍵字搜尋、新增副檔名、標籤清單 -->
+  <div class="top-controls">
+    <!-- 關鍵字搜尋 -->
+    <input type="text" id="searchInput" class="input-field" placeholder="輸入關鍵字篩選下方已嗅探的檔案...">
+    
+    <!-- 新增自訂副檔名 -->
+    <div class="add-ext-group">
+      <input type="text" id="extInput" class="input-field" placeholder="新增副檔名 (例如: png, pdf)">
+      <button id="btnAddExt">➕ 新增</button>
+    </div>
+
+    <!-- 目前攔截副檔名清單（JS 會自動插入標籤於此） -->
+    <div id="extTagsContainer"><b>目前攔截清單：</b></div>
+  </div>
+
+  <!-- 核心列表標題 -->
+  <div class="list-header">
+    <span>📋 已嗅探媒體檔案清單</span>
+  </div>
+
+  <!-- 核心滾動檔案列表 -->
+  <div id="panelCurrent" class="tab-panel active">
+    <!-- JS 會將卡片塞進這裡 -->
+  </div>
+
+  <!-- 底部固定清空按鈕 -->
+  <div class="footer-actions">
+    <button id="btnClearAll" class="btn-danger">🗑️ 清空所有紀錄</button>
+  </div>
+
+  <!-- 載入原本的控制邏輯 -->
+  <script src="popup.js"></script>
+</body>
+</html>

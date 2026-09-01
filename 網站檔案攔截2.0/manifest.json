@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "萬用媒體與檔案嗅探主控台",
+  "version": "2.0",
+  "description": "支援自訂副檔名攔截與圖片實時預覽的強大嗅探器，參考貓抓(https://github.com)底層邏輯改編而來的簡化版。",
+  "permissions": [
+    "webRequest",
+    "storage",
+    "downloads",
+    "scripting",
+    "webNavigation"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content-script.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "world": "MAIN"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "32": "images/icon32.png",
+      "48": "images/icon48.png",
+      "128": "images/icon128.png",
+      "512": "images/icon512.png"
+    }
+  },
+  "icons": {
+    "32": "images/icon32.png",
+    "48": "images/icon48.png",
+    "128": "images/icon128.png",
+    "512": "images/icon512.png"
+  }
+}
